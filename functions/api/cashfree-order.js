@@ -4,7 +4,8 @@ const SERVER_CATALOG = Object.freeze({
   r11: 339, r12: 339, r13: 339, r14: 424, r15: 339,
   r16: 339, r17: 339, r18: 339, r19: 254,
   c1: 1700, c2: 849,
-  s2: 2125, s3: 4249
+  s2: 2125, s3: 4249,
+  vc1q: 965, vc1y: 2762, vc2q: 1932, vc2y: 4605
 });
 
 const OFFER_TIERS = [9, 13, 16];
