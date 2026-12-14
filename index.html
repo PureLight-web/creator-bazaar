@@ -68,6 +68,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -1609,15 +1610,23 @@
           </div>
 
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1">
-            <div><strong>How Payment &amp; Delivery Works:</strong></div>
-            <div>1. Submit your order below — our desk (<span class="font-semibold text-slate-800">support.creatorbazaar@gmail.com</span>) receives it immediately.</div>
-            <div>2. If you haven't paid yet, we email your <strong>INR Payment Link / UPI QR</strong> right away. Already paid? Enter your UTR above for priority verification.</div>
-            <div>3. Verified deliverables arrive in your inbox within <strong>10 minutes to 9 hours</strong> with a <strong>24-Hour File Replacement Guarantee</strong>.</div>
+            <div><strong>Instant Cashfree Checkout + 10 min – 9 hrs Delivery:</strong></div>
+            <div>• Click <strong>Pay Now via Cashfree</strong> to pay instantly with UPI, Google Pay, PhonePe, Paytm, Cards, or NetBanking.</div>
+            <div>• Or enter a manual UTR above to submit for email verification (<span class="font-semibold text-slate-800">support.creatorbazaar@gmail.com</span>).</div>
+            <div>• Verified deliverables arrive in your inbox within <strong>10 minutes to 9 hours</strong> with a <strong>24-Hour File Replacement Guarantee</strong>.</div>
           </div>
 
-          <button type="submit" id="chkSubmitBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
-            Place Order · ${formatRs(initTotals.finalTotal)}
-          </button>
+          <div id="checkoutErrorBox" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="payCashfreeBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              Pay Now via Cashfree · ${formatRs(initTotals.finalTotal)}
+            </button>
+            <button type="submit" id="chkSubmitBtn" class="w-full py-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition">
+              Place Order (Email / UTR) · ${formatRs(initTotals.finalTotal)}
+            </button>
+          </div>
         </form>
       `);
 
@@ -1631,7 +1640,10 @@
         discRow.classList.toggle('hidden', discount <= 0);
         discAmt.textContent = '−' + formatRs(discount);
         finalEl.textContent = formatRs(finalTotal);
-        submitBtn.textContent = `Place Order · ${formatRs(finalTotal)}`;
+        const cfBtn = document.getElementById('payCashfreeBtn');
+        submitBtn.textContent = `Place Order (Email / UTR) · ${formatRs(finalTotal)}`;
+        if (cfBtn) cfBtn.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4"></i> Pay Now via Cashfree · ${formatRs(finalTotal)}`;
+        if (window.lucide) lucide.createIcons();
         applyBtn.textContent = couponCode ? 'Remove' : 'Apply';
       };
 
@@ -1670,6 +1682,114 @@
           });
         });
       });
+
+      const payCashfreeBtn = document.getElementById('payCashfreeBtn');
+      if (payCashfreeBtn) {
+        payCashfreeBtn.addEventListener('click', async () => {
+          const form = document.getElementById('checkoutForm');
+          if (!form.reportValidity()) return;
+          const errBox = document.getElementById('checkoutErrorBox');
+          errBox.classList.add('hidden');
+          payCashfreeBtn.disabled = true;
+          const origHtml = payCashfreeBtn.innerHTML;
+          payCashfreeBtn.textContent = 'Opening Cashfree...';
+
+          const { finalTotal, discount } = getTotals();
+          const orderId = 'CB-' + Math.floor(100000 + Math.random() * 900000);
+          const name = document.getElementById('chkName').value.trim();
+          const email = document.getElementById('chkEmail').value.trim();
+          const phone = document.getElementById('chkPhone').value.trim();
+          const items = state.cart.map(c => {
+            const p = PRODUCTS.find(x => x.id === c.id);
+            return { title: p.title, qty: c.qty, price: p.price };
+          });
+          const itemsSummary = items.map(i => `${i.title} (x${i.qty}) - ${formatRs(i.price * i.qty)}`).join('\n');
+
+          try {
+            const res = await fetch('/api/cashfree-order', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                refId: orderId,
+                name,
+                email,
+                phone,
+                amount: finalTotal,
+                coupon: couponCode || '',
+                details: itemsSummary
+              })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok || !data.payment_session_id) {
+              throw new Error(data.error || 'Could not initialize Cashfree checkout.');
+            }
+            if (typeof window.Cashfree !== 'function') {
+              throw new Error('Cashfree SDK is still loading. Please try again in a second.');
+            }
+
+            const cashfree = window.Cashfree({ mode: data.mode || 'production' });
+            const cfResult = await cashfree.checkout({
+              paymentSessionId: data.payment_session_id,
+              redirectTarget: '_modal'
+            });
+
+            if (cfResult && cfResult.error) {
+              throw new Error(cfResult.error.message || 'Payment was cancelled or failed.');
+            }
+
+            const verifyRes = await fetch(`/api/cashfree-verify?order_id=${encodeURIComponent(data.order_id)}`);
+            const verifyData = await verifyRes.json();
+            const paid = verifyData.ok && verifyData.order_status === 'PAID';
+
+            state.orders.unshift({
+              id: data.order_id,
+              date: new Date().toLocaleString('en-IN'),
+              total: finalTotal,
+              discount,
+              coupon: couponCode || null,
+              utr: verifyData.cf_order_id || null,
+              method: 'Cashfree PG',
+              name,
+              email,
+              items,
+              status: paid ? 'Payment Received · Email Delivery (10 min – 9 hrs)' : `Cashfree Status: ${verifyData.order_status || 'Pending'}`
+            });
+            if (paid) {
+              state.cart = [];
+              state.appliedCoupon = null;
+            }
+            persistState();
+            updateHeaderBadges();
+            renderCartDrawer();
+
+            openModal(paid ? 'Order Confirmed · Payment Received' : 'Payment Status', `
+              <div class="text-center py-4 space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-full ${paid ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'} flex items-center justify-center">
+                  <i data-lucide="${paid ? 'check-circle-2' : 'clock'}" class="w-9 h-9"></i>
+                </div>
+                <div>
+                  <h4 class="text-xl font-black text-slate-900">${paid ? `Payment Received, ${escapeHtml(name)}!` : `Order ${escapeHtml(data.order_id)} (${escapeHtml(verifyData.order_status || 'PENDING')})`}</h4>
+                  <p class="text-sm text-slate-600 mt-1">${paid ? 'Your personalized email with verified download links or onboarding brief will arrive within <strong>10 minutes to 9 hours</strong>.' : 'If you completed payment, click Verify Again or contact support.creatorbazaar@gmail.com with your Order ID.'}</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-1.5">
+                  <div class="flex justify-between"><span class="text-slate-500">Order Reference</span><strong class="text-slate-900">${escapeHtml(data.order_id)}</strong></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Payment Gateway</span><strong class="text-slate-900">Cashfree (${escapeHtml(verifyData.order_status || 'PENDING')})</strong></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Amount Paid (INR)</span><strong class="text-emerald-700">${formatRs(finalTotal)}</strong></div>
+                  <div class="flex justify-between"><span class="text-slate-500">Delivery Email</span><strong class="text-slate-900">${escapeHtml(email)}</strong></div>
+                </div>
+                <button type="button" id="doneOrderBtn" class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-emerald-600 text-white text-xs font-bold">Continue Shopping</button>
+              </div>
+            `);
+            document.getElementById('doneOrderBtn').addEventListener('click', closeModal);
+          } catch (err) {
+            errBox.textContent = `${err.message} You can still use "Place Order (Email / UTR)" on the right so your order isn't lost.`;
+            errBox.classList.remove('hidden');
+            payCashfreeBtn.disabled = false;
+            payCashfreeBtn.innerHTML = origHtml;
+            if (window.lucide) lucide.createIcons();
+          }
+        });
+      }
 
       document.getElementById('checkoutForm').addEventListener('submit', async e => {
         e.preventDefault();
@@ -2614,6 +2734,36 @@
       });
 
       if (window.lucide) lucide.createIcons();
+
+      // Handle Cashfree return_url redirect (?cf_order_id=...)
+      const cfOrderIdParam = new URLSearchParams(window.location.search).get('cf_order_id');
+      if (cfOrderIdParam) {
+        fetch(`/api/cashfree-verify?order_id=${encodeURIComponent(cfOrderIdParam)}`)
+          .then(r => r.json())
+          .then(v => {
+            if (v.ok) {
+              const paid = v.order_status === 'PAID';
+              if (paid) {
+                state.cart = [];
+                state.appliedCoupon = null;
+                persistState();
+                updateHeaderBadges();
+                renderCartDrawer();
+              }
+              openModal(paid ? 'Order Confirmed · Payment Received' : 'Cashfree Payment Update', `
+                <div class="text-center py-4 space-y-3">
+                  <div class="w-14 h-14 mx-auto rounded-full ${paid ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'} flex items-center justify-center">
+                    <i data-lucide="${paid ? 'check-circle-2' : 'clock'}" class="w-8 h-8"></i>
+                  </div>
+                  <h4 class="text-lg font-black text-slate-900">Order ${escapeHtml(v.order_id)} — ${escapeHtml(v.order_status)}</h4>
+                  <p class="text-sm text-slate-600">${paid ? 'Payment received! Your personalized email will arrive within <strong>10 minutes to 9 hours</strong>.' : 'Please contact support.creatorbazaar@gmail.com if you need help with this order.'}</p>
+                </div>
+              `);
+            }
+          })
+          .catch(() => {});
+        history.replaceState({}, '', window.location.pathname);
+      }
     });
   </script>
 </body>
