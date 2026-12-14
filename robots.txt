@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://creator-bazaar.pages.dev/sitemap.xml
+Sitemap: https://creatorbazaar.pages.dev/sitemap.xml
