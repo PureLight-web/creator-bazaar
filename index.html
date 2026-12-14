@@ -926,6 +926,25 @@
     </div>
   </footer>
 
+  <!-- Best-Seller & Offer Spotlight Popup -->
+  <div id="spotlightPopup" role="region" aria-label="Best-Seller Spotlight" class="hidden fixed bottom-3 left-3 right-3 sm:right-auto sm:bottom-5 sm:left-5 sm:w-80 z-30 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl shadow-2xl p-3 flex items-center gap-3 toast-enter">
+    <img id="spotImg" src="" alt="" width="56" height="56" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-slate-900 border border-slate-200" />
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">
+        <span>🔥 Best-Seller</span>
+        <span id="spotOfferTag" class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900"></span>
+      </div>
+      <div id="spotTitle" class="text-xs font-extrabold text-slate-900 truncate mt-0.5"></div>
+      <div id="spotMeta" class="text-[11px] text-slate-600 truncate mt-0.5"></div>
+    </div>
+    <div class="flex flex-col items-end gap-1 shrink-0">
+      <button type="button" id="spotCloseBtn" class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 leading-none" aria-label="Dismiss spotlight">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+      <button type="button" id="spotViewBtn" class="px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-emerald-600 text-white text-[11px] font-bold transition">View</button>
+    </div>
+  </div>
+
   <!-- App Feedback Toast -->
   <div id="appToast" role="status" aria-live="polite" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-sm z-50 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
@@ -2095,6 +2114,59 @@
       });
     }
 
+    function initBestSellerSpotlight() {
+      const box = document.getElementById('spotlightPopup');
+      const imgEl = document.getElementById('spotImg');
+      const offerEl = document.getElementById('spotOfferTag');
+      const titleEl = document.getElementById('spotTitle');
+      const metaEl = document.getElementById('spotMeta');
+      const viewBtn = document.getElementById('spotViewBtn');
+      const closeBtn = document.getElementById('spotCloseBtn');
+      if (!box || !viewBtn || !closeBtn) return;
+
+      const spotlightPool = PRODUCTS.filter(p => p.price !== null && (p.bestseller || (p.sold && p.sold >= 80)));
+      if (spotlightPool.length === 0) return;
+
+      let idx = 0;
+      let dismissed = false;
+      let currentId = spotlightPool[0].id;
+
+      const showNext = () => {
+        if (dismissed) return;
+        const modalOpen = !document.getElementById('modalBackdrop').classList.contains('hidden');
+        const cartOpen = !document.getElementById('cartDrawerBackdrop').classList.contains('hidden');
+        if (modalOpen || cartOpen) {
+          setTimeout(showNext, 6000);
+          return;
+        }
+        const p = spotlightPool[idx % spotlightPool.length];
+        idx += 1;
+        currentId = p.id;
+        imgEl.src = getProductImage(p);
+        imgEl.alt = p.title;
+        offerEl.textContent = `${ACTIVE_OFFER.code} · ${ACTIVE_OFFER.pct}% OFF`;
+        titleEl.textContent = p.title;
+        metaEl.textContent = `${formatRs(p.price)} (${formatUsd(p.price)}) · ★ ${p.rating.toFixed(1)} (${p.sold} sold)`;
+        box.classList.remove('hidden');
+
+        setTimeout(() => {
+          box.classList.add('hidden');
+          if (!dismissed) setTimeout(showNext, 9000);
+        }, 6500);
+      };
+
+      viewBtn.addEventListener('click', () => {
+        box.classList.add('hidden');
+        openProductModal(currentId);
+      });
+      closeBtn.addEventListener('click', () => {
+        dismissed = true;
+        box.classList.add('hidden');
+      });
+
+      setTimeout(showNext, 4000);
+    }
+
     // === 4 INTERACTIVE FREE CREATOR TOOLS ===
     function openFreeTool(toolKey) {
       if (toolKey === 'caption') {
@@ -2701,6 +2773,7 @@
 
       // Header, Drawer, Modal & Support Triggers
       syncOfferUiAcrossPage();
+      initBestSellerSpotlight();
       document.getElementById('cartBtn').addEventListener('click', openCartDrawer);
       document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
       document.getElementById('cartDrawerBackdrop').addEventListener('click', e => { if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer(); });
