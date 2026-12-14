@@ -284,6 +284,7 @@
     };
   </script>
   <style>
+    html, body { overflow-x: clip; max-width: 100%; }
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #f8fafc; color: #0f172a; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -340,26 +341,26 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <!-- Primary Row -->
-      <div class="h-16 flex items-center justify-between gap-3 sm:gap-5">
+      <div class="py-2.5 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-5">
         <!-- Brand -->
-        <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 shrink-0 group text-left">
-          <div class="w-10 h-10 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black text-base tracking-tight shadow-sm group-hover:bg-emerald-600 transition">
+        <button type="button" id="brandHomeBtn" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group text-left min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black text-sm sm:text-base tracking-tight shadow-sm group-hover:bg-emerald-600 transition shrink-0">
             cb
           </div>
-          <div>
-            <div class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none">Creator Bazaar</div>
+          <div class="min-w-0">
+            <div class="text-sm sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none truncate">Creator Bazaar</div>
             <div class="text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block">Creator Marketplace · INR</div>
           </div>
         </button>
 
         <!-- Search Input -->
-        <div class="flex-1 max-w-xl relative">
+        <div class="order-last sm:order-none w-full sm:w-auto sm:flex-1 min-w-0 max-w-xl relative">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
           <input
             type="text"
             id="globalSearchInput"
             placeholder="Search reels bundles, courses, YouTube setup, AI video service..."
-            class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-100 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-xl outline-none transition"
+            class="w-full pl-10 pr-9 py-2 sm:py-2.5 text-sm bg-slate-100 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-xl outline-none transition"
           />
           <button type="button" id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-200/70" aria-label="Clear search">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -367,17 +368,17 @@
         </div>
 
         <!-- Images, Account & Cart -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" id="imageManagerBtn" title="Upload or manage listing images" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-semibold transition">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" id="imageManagerBtn" title="Upload or manage listing images" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-semibold transition">
             <i data-lucide="image-plus" class="w-4 h-4"></i>
             <span class="hidden lg:inline">Images (24)</span>
           </button>
-          <button type="button" id="accountBtn" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+          <button type="button" id="accountBtn" class="relative inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
             <i data-lucide="user-round" class="w-4 h-4"></i>
             <span class="hidden md:inline">Account</span>
             <span id="wishlistHeaderBadge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold inline-flex items-center justify-center">0</span>
           </button>
-          <button type="button" id="cartBtn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-emerald-600 text-white text-sm font-semibold transition shadow-sm">
+          <button type="button" id="cartBtn" class="relative inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-emerald-600 text-white text-sm font-semibold transition shadow-sm">
             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Cart</span>
             <span id="cartCountBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-emerald-500 text-white text-xs font-bold inline-flex items-center justify-center">0</span>
@@ -930,7 +931,7 @@
   </footer>
 
   <!-- App Feedback Toast -->
-  <div id="appToast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2">
+  <div id="appToast" role="status" aria-live="polite" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-sm z-50 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
     <span id="appToastMsg">Added to cart</span>
   </div>
@@ -966,15 +967,15 @@
   </div>
 
   <!-- Universal Modal Backdrop -->
-  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[90vh] flex flex-col">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 pr-4">Details</h3>
-        <button type="button" id="closeModalBtn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-900" aria-label="Close modal">
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+    <div id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50 shrink-0">
+        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 pr-3 truncate">Details</h3>
+        <button type="button" id="closeModalBtn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 shrink-0" aria-label="Close modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto flex-1"></div>
+      <div id="modalBody" class="p-4 sm:p-6 overflow-y-auto overflow-x-hidden flex-1 min-w-0"></div>
     </div>
   </div>
 
@@ -1553,9 +1554,9 @@
           <div class="relative h-56 rounded-xl overflow-hidden bg-slate-900">
             <img src="${getProductImage(p)}" alt="${p.title}" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/35"></div>
-            <div class="absolute top-3 left-3 flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">Use Code SUN15</span>
-              <span class="px-2.5 py-1 rounded-full bg-black/50 text-white text-xs font-semibold">${p.tag}</span>
+            <div class="absolute top-3 left-3 right-24 flex items-center flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-extrabold">Use Code SUN15</span>
+              <span class="px-2.5 py-1 rounded-full bg-black/50 text-white text-[11px] sm:text-xs font-semibold">${p.tag}</span>
             </div>
             <button type="button" id="modalWishToggle" class="absolute top-3 right-3 px-3 py-1 rounded-full ${isWish ? 'bg-rose-500 text-white' : 'bg-white/90 text-slate-800'} text-xs font-bold shadow">
               ${isWish ? '♥ Saved' : '♡ Save'}
@@ -1733,13 +1734,13 @@
       };
       const initTotals = getTotals();
 
-      openModal('Secure INR Checkout (UPI / Bank)', `
-        <form id="checkoutForm" class="space-y-4">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+      openModal('Secure Cashfree INR Checkout', `
+        <form id="checkoutForm" class="space-y-4 min-w-0">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 space-y-2 min-w-0">
             <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Order Summary</div>
             ${state.cart.map(item => {
               const p = PRODUCTS.find(x => x.id === item.id);
-              return `<div class="flex justify-between text-sm gap-3"><span class="text-slate-700 truncate">${escapeHtml(p.title)} × ${item.qty}</span><span class="font-bold text-slate-900 shrink-0">${formatRs(p.price * item.qty)}</span></div>`;
+              return `<div class="flex justify-between text-sm gap-3 min-w-0"><span class="text-slate-700 truncate min-w-0">${escapeHtml(p.title)} × ${item.qty}</span><span class="font-bold text-slate-900 shrink-0">${formatRs(p.price * item.qty)}</span></div>`;
             }).join('')}
             <div class="pt-2 border-t border-slate-200 flex justify-between text-xs font-semibold text-slate-600">
               <span>Subtotal (INR)</span>
@@ -1756,73 +1757,43 @@
           </div>
 
           <!-- Live Promo Code Box -->
-          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2">
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2 min-w-0">
             <label for="chkCouponInput" class="block text-xs font-bold text-emerald-950">Have a Promo Code? (Try <code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 text-emerald-800">SUN15</code> for 15% OFF)</label>
-            <div class="flex gap-2">
-              <input type="text" id="chkCouponInput" value="${escapeHtml(couponCode)}" placeholder="Enter SUN15" class="flex-1 px-3 py-2 text-xs sm:text-sm bg-white border border-emerald-200 rounded-lg outline-none focus:border-emerald-500 uppercase font-semibold" />
-              <button type="button" id="applyCouponBtn" class="px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-emerald-700 text-white text-xs font-bold transition">${couponCode ? 'Remove' : 'Apply'}</button>
+            <div class="flex gap-2 min-w-0">
+              <input type="text" id="chkCouponInput" value="${escapeHtml(couponCode)}" placeholder="Enter SUN15" class="flex-1 min-w-0 w-full px-3 py-2 text-xs sm:text-sm bg-white border border-emerald-200 rounded-lg outline-none focus:border-emerald-500 uppercase font-semibold" />
+              <button type="button" id="applyCouponBtn" class="shrink-0 px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-emerald-700 text-white text-xs font-bold transition">${couponCode ? 'Remove' : 'Apply'}</button>
             </div>
             <div id="couponFeedback" class="text-[11px] font-semibold ${couponCode ? 'text-emerald-700' : 'text-slate-500'}">${couponCode ? 'SUN15 applied — 15% OFF deducted above!' : 'Discount updates your INR payable total live.'}</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
+            <div class="min-w-0">
               <label for="chkName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
               <input type="text" id="chkName" required placeholder="Your name" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-emerald-500" />
             </div>
-            <div>
+            <div class="min-w-0">
               <label for="chkEmail" class="block text-xs font-semibold text-slate-700 mb-1">Delivery Email (Required)</label>
               <input type="email" id="chkEmail" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-emerald-500" />
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="chkPhone" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Phone (Optional)</label>
-              <input type="tel" id="chkPhone" placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-emerald-500" />
-            </div>
-            <div>
-              <label for="chkUtr" class="block text-xs font-semibold text-slate-700 mb-1">UPI UTR / Transaction Ref (Optional)</label>
-              <input type="text" id="chkUtr" placeholder="e.g., 412345678901" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-emerald-500" />
-            </div>
-          </div>
-
-          <div>
-            <span class="block text-xs font-semibold text-slate-700 mb-1.5">Choose INR Payment Method</span>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <label class="cursor-pointer border border-emerald-500 bg-emerald-50 rounded-xl p-2.5 text-center text-xs font-bold text-emerald-900 focus-within:ring-2 focus-within:ring-emerald-500">
-                <input type="radio" name="payMethod" value="UPI Instant" checked class="sr-only" /> UPI Instant
-              </label>
-              <label class="cursor-pointer border border-slate-200 hover:border-slate-300 rounded-xl p-2.5 text-center text-xs font-bold text-slate-700 focus-within:ring-2 focus-within:ring-emerald-500">
-                <input type="radio" name="payMethod" value="Google Pay" class="sr-only" /> Google Pay
-              </label>
-              <label class="cursor-pointer border border-slate-200 hover:border-slate-300 rounded-xl p-2.5 text-center text-xs font-bold text-slate-700 focus-within:ring-2 focus-within:ring-emerald-500">
-                <input type="radio" name="payMethod" value="PhonePe / Paytm" class="sr-only" /> PhonePe
-              </label>
-              <label class="cursor-pointer border border-slate-200 hover:border-slate-300 rounded-xl p-2.5 text-center text-xs font-bold text-slate-700 focus-within:ring-2 focus-within:ring-emerald-500">
-                <input type="radio" name="payMethod" value="IMPS / NEFT Bank" class="sr-only" /> Bank Transfer
-              </label>
-            </div>
+          <div class="min-w-0">
+            <label for="chkPhone" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Phone (Optional)</label>
+            <input type="tel" id="chkPhone" placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl outline-none focus:border-emerald-500" />
           </div>
 
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed space-y-1">
             <div><strong>Instant Cashfree Checkout + 10 min – 9 hrs Delivery:</strong></div>
-            <div>• Click <strong>Pay Now via Cashfree</strong> to pay instantly with UPI, Google Pay, PhonePe, Paytm, Cards, or NetBanking.</div>
-            <div>• Or enter a manual UTR above to submit for email verification (<span class="font-semibold text-slate-800">support.creatorbazaar@gmail.com</span>).</div>
-            <div>• Verified deliverables arrive in your inbox within <strong>10 minutes to 9 hours</strong> with a <strong>24-Hour File Replacement Guarantee</strong>.</div>
+            <div>• Pay securely via Cashfree using UPI, Google Pay, PhonePe, Paytm, Cards, or NetBanking.</div>
+            <div>• Verified deliverables arrive in your inbox within <strong>10 minutes to 9 hours</strong> with a <strong>24-Hour File Replacement Guarantee</strong> (<span class="font-semibold text-slate-800">support.creatorbazaar@gmail.com</span>).</div>
           </div>
 
           <div id="checkoutErrorBox" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium"></div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button type="button" id="payCashfreeBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-              Pay Now via Cashfree · ${formatRs(initTotals.finalTotal)}
-            </button>
-            <button type="submit" id="chkSubmitBtn" class="w-full py-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition">
-              Place Order (Email / UTR) · ${formatRs(initTotals.finalTotal)}
-            </button>
-          </div>
+          <button type="submit" id="payCashfreeBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            Pay Now via Cashfree · ${formatRs(initTotals.finalTotal)}
+          </button>
         </form>
       `);
 
@@ -1831,13 +1802,11 @@
         const discRow = document.getElementById('chkDiscountRow');
         const discAmt = document.getElementById('chkDiscountAmt');
         const finalEl = document.getElementById('chkFinalTotal');
-        const submitBtn = document.getElementById('chkSubmitBtn');
         const applyBtn = document.getElementById('applyCouponBtn');
         discRow.classList.toggle('hidden', discount <= 0);
         discAmt.textContent = '−' + formatRs(discount);
         finalEl.textContent = formatRs(finalTotal);
         const cfBtn = document.getElementById('payCashfreeBtn');
-        submitBtn.textContent = `Place Order (Email / UTR) · ${formatRs(finalTotal)}`;
         if (cfBtn) cfBtn.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4"></i> Pay Now via Cashfree · ${formatRs(finalTotal)}`;
         if (window.lucide) lucide.createIcons();
         applyBtn.textContent = couponCode ? 'Remove' : 'Apply';
@@ -1868,207 +1837,110 @@
         }
       });
 
-      const radios = document.querySelectorAll('input[name="payMethod"]');
-      radios.forEach(r => {
-        r.addEventListener('change', () => {
-          radios.forEach(x => {
-            x.parentElement.className = x.checked
-              ? 'cursor-pointer border border-emerald-500 bg-emerald-50 rounded-xl p-2.5 text-center text-xs font-bold text-emerald-900 focus-within:ring-2 focus-within:ring-emerald-500'
-              : 'cursor-pointer border border-slate-200 hover:border-slate-300 rounded-xl p-2.5 text-center text-xs font-bold text-slate-700 focus-within:ring-2 focus-within:ring-emerald-500';
-          });
-        });
-      });
-
       const payCashfreeBtn = document.getElementById('payCashfreeBtn');
-      if (payCashfreeBtn) {
-        payCashfreeBtn.addEventListener('click', async () => {
-          const form = document.getElementById('checkoutForm');
-          if (!form.reportValidity()) return;
-          const errBox = document.getElementById('checkoutErrorBox');
-          errBox.classList.add('hidden');
-          payCashfreeBtn.disabled = true;
-          const origHtml = payCashfreeBtn.innerHTML;
-          payCashfreeBtn.textContent = 'Opening Cashfree...';
-
-          const { finalTotal, discount } = getTotals();
-          const orderId = 'CB-' + Math.floor(100000 + Math.random() * 900000);
-          const name = document.getElementById('chkName').value.trim();
-          const email = document.getElementById('chkEmail').value.trim();
-          const phone = document.getElementById('chkPhone').value.trim();
-          const items = state.cart.map(c => {
-            const p = PRODUCTS.find(x => x.id === c.id);
-            return { title: p.title, qty: c.qty, price: p.price };
-          });
-          const itemsSummary = items.map(i => `${i.title} (x${i.qty}) - ${formatRs(i.price * i.qty)}`).join('\n');
-
-          try {
-            const res = await fetch('/api/cashfree-order', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                refId: orderId,
-                name,
-                email,
-                phone,
-                amount: finalTotal,
-                coupon: couponCode || '',
-                details: itemsSummary
-              })
-            });
-            const data = await res.json();
-            if (!res.ok || !data.ok || !data.payment_session_id) {
-              throw new Error(data.error || 'Could not initialize Cashfree checkout.');
-            }
-            if (typeof window.Cashfree !== 'function') {
-              throw new Error('Cashfree SDK is still loading. Please try again in a second.');
-            }
-
-            const cashfree = window.Cashfree({ mode: data.mode || 'production' });
-            const cfResult = await cashfree.checkout({
-              paymentSessionId: data.payment_session_id,
-              redirectTarget: '_modal'
-            });
-
-            if (cfResult && cfResult.error) {
-              throw new Error(cfResult.error.message || 'Payment was cancelled or failed.');
-            }
-
-            const verifyRes = await fetch(`/api/cashfree-verify?order_id=${encodeURIComponent(data.order_id)}`);
-            const verifyData = await verifyRes.json();
-            const paid = verifyData.ok && verifyData.order_status === 'PAID';
-
-            state.orders.unshift({
-              id: data.order_id,
-              date: new Date().toLocaleString('en-IN'),
-              total: finalTotal,
-              discount,
-              coupon: couponCode || null,
-              utr: verifyData.cf_order_id || null,
-              method: 'Cashfree PG',
-              name,
-              email,
-              items,
-              status: paid ? 'Payment Received · Email Delivery (10 min – 9 hrs)' : `Cashfree Status: ${verifyData.order_status || 'Pending'}`
-            });
-            if (paid) {
-              state.cart = [];
-              state.appliedCoupon = null;
-            }
-            persistState();
-            updateHeaderBadges();
-            renderCartDrawer();
-
-            openModal(paid ? 'Order Confirmed · Payment Received' : 'Payment Status', `
-              <div class="text-center py-4 space-y-4">
-                <div class="w-16 h-16 mx-auto rounded-full ${paid ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'} flex items-center justify-center">
-                  <i data-lucide="${paid ? 'check-circle-2' : 'clock'}" class="w-9 h-9"></i>
-                </div>
-                <div>
-                  <h4 class="text-xl font-black text-slate-900">${paid ? `Payment Received, ${escapeHtml(name)}!` : `Order ${escapeHtml(data.order_id)} (${escapeHtml(verifyData.order_status || 'PENDING')})`}</h4>
-                  <p class="text-sm text-slate-600 mt-1">${paid ? 'Your personalized email with verified download links or onboarding brief will arrive within <strong>10 minutes to 9 hours</strong>.' : 'If you completed payment, click Verify Again or contact support.creatorbazaar@gmail.com with your Order ID.'}</p>
-                </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-1.5">
-                  <div class="flex justify-between"><span class="text-slate-500">Order Reference</span><strong class="text-slate-900">${escapeHtml(data.order_id)}</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-500">Payment Gateway</span><strong class="text-slate-900">Cashfree (${escapeHtml(verifyData.order_status || 'PENDING')})</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-500">Amount Paid (INR)</span><strong class="text-emerald-700">${formatRs(finalTotal)}</strong></div>
-                  <div class="flex justify-between"><span class="text-slate-500">Delivery Email</span><strong class="text-slate-900">${escapeHtml(email)}</strong></div>
-                </div>
-                <button type="button" id="doneOrderBtn" class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-emerald-600 text-white text-xs font-bold">Continue Shopping</button>
-              </div>
-            `);
-            document.getElementById('doneOrderBtn').addEventListener('click', closeModal);
-          } catch (err) {
-            errBox.textContent = `${err.message} You can still use "Place Order (Email / UTR)" on the right so your order isn't lost.`;
-            errBox.classList.remove('hidden');
-            payCashfreeBtn.disabled = false;
-            payCashfreeBtn.innerHTML = origHtml;
-            if (window.lucide) lucide.createIcons();
-          }
-        });
-      }
-
       document.getElementById('checkoutForm').addEventListener('submit', async e => {
         e.preventDefault();
-        const submitBtn = document.getElementById('chkSubmitBtn');
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting Order...';
+        if (!payCashfreeBtn) return;
+        const errBox = document.getElementById('checkoutErrorBox');
+        errBox.classList.add('hidden');
+        payCashfreeBtn.disabled = true;
+        const origHtml = payCashfreeBtn.innerHTML;
+        payCashfreeBtn.textContent = 'Opening Cashfree...';
 
         const { finalTotal, discount } = getTotals();
         const orderId = 'CB-' + Math.floor(100000 + Math.random() * 900000);
-        const method = document.querySelector('input[name="payMethod"]:checked').value;
         const name = document.getElementById('chkName').value.trim();
         const email = document.getElementById('chkEmail').value.trim();
         const phone = document.getElementById('chkPhone').value.trim();
-        const utr = document.getElementById('chkUtr').value.trim();
         const items = state.cart.map(c => {
           const p = PRODUCTS.find(x => x.id === c.id);
           return { title: p.title, qty: c.qty, price: p.price };
         });
         const itemsSummary = items.map(i => `${i.title} (x${i.qty}) - ${formatRs(i.price * i.qty)}`).join('\n');
 
-        await sendToStoreEmail(`New Order ${orderId} - ${formatRs(finalTotal)}`, {
-          refId: orderId,
-          kind: 'order',
-          name,
-          email,
-          phone: phone || '',
-          paymentMethod: method,
-          utr: utr || '',
-          coupon: couponCode || '',
-          amountInr: formatRs(finalTotal),
-          details: itemsSummary + (discount > 0 ? `\nDiscount: -${formatRs(discount)} (${couponCode})` : '')
-        });
+        try {
+          const res = await fetch('/api/cashfree-order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              refId: orderId,
+              name,
+              email,
+              phone,
+              amount: finalTotal,
+              coupon: couponCode || '',
+              details: itemsSummary
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok || !data.payment_session_id) {
+            throw new Error(data.error || 'Could not initialize Cashfree checkout.');
+          }
+          if (typeof window.Cashfree !== 'function') {
+            throw new Error('Cashfree SDK is still loading. Please try again in a second.');
+          }
 
-        state.orders.unshift({
-          id: orderId,
-          date: new Date().toLocaleString('en-IN'),
-          total: finalTotal,
-          discount,
-          coupon: couponCode || null,
-          utr: utr || null,
-          method,
-          name,
-          email,
-          items,
-          status: 'Queued for Verification · Email Delivery (10 min – 9 hrs)'
-        });
-        state.cart = [];
-        state.appliedCoupon = null;
-        persistState();
-        updateHeaderBadges();
-        renderCartDrawer();
+          const cashfree = window.Cashfree({ mode: data.mode || 'production' });
+          const cfResult = await cashfree.checkout({
+            paymentSessionId: data.payment_session_id,
+            redirectTarget: '_modal'
+          });
 
-        const mailtoHref = buildStoreMailto(
-          `Order ${orderId} - ${formatRs(finalTotal)}`,
-          `Hi Creator Bazaar Team,\n\nOrder ID: ${orderId}\nName: ${name}\nDelivery Email: ${email}\nPayment Mode: ${method}\nUTR / Ref: ${utr || 'Need payment link'}\nTotal: ${formatRs(finalTotal)}\n\nItems:\n${itemsSummary}`
-        );
+          if (cfResult && cfResult.error) {
+            throw new Error(cfResult.error.message || 'Payment was cancelled or failed.');
+          }
 
-        openModal('Order Queued for Verification', `
-          <div class="text-center py-4 space-y-4">
-            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
-              <i data-lucide="mail-check" class="w-9 h-9"></i>
+          const verifyRes = await fetch(`/api/cashfree-verify?order_id=${encodeURIComponent(data.order_id)}`);
+          const verifyData = await verifyRes.json();
+          const paid = verifyData.ok && verifyData.order_status === 'PAID';
+
+          state.orders.unshift({
+            id: data.order_id,
+            date: new Date().toLocaleString('en-IN'),
+            total: finalTotal,
+            discount,
+            coupon: couponCode || null,
+            utr: verifyData.cf_order_id || null,
+            method: 'Cashfree PG',
+            name,
+            email,
+            items,
+            status: paid ? 'Payment Received · Email Delivery (10 min – 9 hrs)' : `Cashfree Status: ${verifyData.order_status || 'Pending'}`
+          });
+          if (paid) {
+            state.cart = [];
+            state.appliedCoupon = null;
+          }
+          persistState();
+          updateHeaderBadges();
+          renderCartDrawer();
+
+          openModal(paid ? 'Order Confirmed · Payment Received' : 'Payment Status', `
+            <div class="text-center py-4 space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-full ${paid ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'} flex items-center justify-center">
+                <i data-lucide="${paid ? 'check-circle-2' : 'clock'}" class="w-9 h-9"></i>
+              </div>
+              <div>
+                <h4 class="text-xl font-black text-slate-900">${paid ? `Payment Received, ${escapeHtml(name)}!` : `Order ${escapeHtml(data.order_id)} (${escapeHtml(verifyData.order_status || 'PENDING')})`}</h4>
+                <p class="text-sm text-slate-600 mt-1">${paid ? 'Your personalized email with verified download links or onboarding brief will arrive within <strong>10 minutes to 9 hours</strong>.' : 'If you completed payment, please contact support.creatorbazaar@gmail.com with your Order ID.'}</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-1.5">
+                <div class="flex justify-between"><span class="text-slate-500">Order Reference</span><strong class="text-slate-900">${escapeHtml(data.order_id)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Payment Gateway</span><strong class="text-slate-900">Cashfree (${escapeHtml(verifyData.order_status || 'PENDING')})</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Amount Paid (INR)</span><strong class="text-emerald-700">${formatRs(finalTotal)}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Delivery Email</span><strong class="text-slate-900">${escapeHtml(email)}</strong></div>
+              </div>
+              <button type="button" id="doneOrderBtn" class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-emerald-600 text-white text-xs font-bold">Continue Shopping</button>
             </div>
-            <div>
-              <h4 class="text-xl font-black text-slate-900">Thank you, ${escapeHtml(name)}!</h4>
-              <p class="text-sm text-slate-600 mt-1">Your order has been sent to <strong>support.creatorbazaar@gmail.com</strong>. Once payment is verified, you will receive a personalized email with your deliverables within <strong>10 minutes to 9 hours</strong>.</p>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-left text-sm space-y-1.5">
-              <div class="flex justify-between"><span class="text-slate-500">Order Reference</span><strong class="text-slate-900">${escapeHtml(orderId)}</strong></div>
-              <div class="flex justify-between"><span class="text-slate-500">Payment Mode</span><strong class="text-slate-900">${escapeHtml(method)}</strong></div>
-              ${utr ? `<div class="flex justify-between"><span class="text-slate-500">UPI / Bank Ref</span><strong class="text-slate-900">${escapeHtml(utr)}</strong></div>` : ''}
-              ${discount > 0 ? `<div class="flex justify-between"><span class="text-slate-500">Coupon SUN15 Saved</span><strong class="text-emerald-700">−${formatRs(discount)}</strong></div>` : ''}
-              <div class="flex justify-between"><span class="text-slate-500">Order Amount (INR)</span><strong class="text-emerald-700">${formatRs(finalTotal)}</strong></div>
-              <div class="flex justify-between"><span class="text-slate-500">Delivery Email</span><strong class="text-slate-900">${escapeHtml(email)}</strong></div>
-            </div>
-            <div class="flex flex-wrap gap-2.5 justify-center pt-2">
-              <button type="button" id="copyOrderIdBtn" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-bold text-slate-800">Copy Order ID</button>
-              <a href="${mailtoHref}" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5">Email Receipt / UTR</a>
-              <button type="button" id="doneOrderBtn" class="px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold">Continue Shopping</button>
-            </div>
-          </div>
-        `);
-        document.getElementById('copyOrderIdBtn').addEventListener('click', () => copyText(orderId, 'Order ID copied!'));
-        document.getElementById('doneOrderBtn').addEventListener('click', closeModal);
+          `);
+          document.getElementById('doneOrderBtn').addEventListener('click', closeModal);
+        } catch (err) {
+          errBox.textContent = `${err.message} Need help? Email support.creatorbazaar@gmail.com.`;
+          errBox.classList.remove('hidden');
+          payCashfreeBtn.disabled = false;
+          payCashfreeBtn.innerHTML = origHtml;
+          if (window.lucide) lucide.createIcons();
+        }
       });
     }
 
