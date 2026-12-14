@@ -1280,8 +1280,8 @@
         <article class="${widthClass} bg-white border border-slate-200 hover:border-emerald-400/80 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group">
           <div>
             <!-- Visual Header -->
-            <div class="relative h-44 overflow-hidden bg-slate-900 cursor-pointer" data-action="details" data-id="${p.id}">
-              <img src="${img}" alt="${escapeHtml(p.title)}" width="600" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-950 cursor-pointer" data-action="details" data-id="${p.id}">
+              <img src="${img}" alt="${escapeHtml(p.title)}" width="1200" height="900" loading="lazy" decoding="async" class="w-full h-full object-contain group-hover:scale-[1.03] transition duration-300" />
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-slate-950/30"></div>
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
                 <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-tight shadow-xs">Code ${ACTIVE_OFFER.code}: ${ACTIVE_OFFER.pct}% OFF</span>
@@ -1594,8 +1594,8 @@
 
       openModal(p.categoryLabel, `
         <div class="space-y-5">
-          <div class="relative h-56 rounded-xl overflow-hidden bg-slate-900">
-            <img src="${getProductImage(p)}" alt="${p.title}" class="w-full h-full object-cover" />
+          <div class="relative aspect-[4/3] max-h-80 w-full rounded-xl overflow-hidden bg-slate-950">
+            <img src="${getProductImage(p)}" alt="${p.title}" width="1200" height="900" class="w-full h-full object-contain" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/35"></div>
             <div class="absolute top-3 left-3 right-24 flex items-center flex-wrap gap-1.5">
               <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-extrabold">Code ${ACTIVE_OFFER.code} (${ACTIVE_OFFER.pct}% OFF)</span>
