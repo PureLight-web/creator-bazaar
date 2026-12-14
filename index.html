@@ -327,13 +327,16 @@
     </div>
   </div>
 
-  <!-- Sunday Promo Banner -->
+  <!-- Festive / Special Day Promo Banner -->
   <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 text-white text-xs sm:text-sm font-medium">
     <div class="max-w-7xl mx-auto px-4 py-2 text-center flex items-center justify-center gap-2 flex-wrap">
-      <span class="inline-flex items-center gap-1.5 bg-white/15 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Sunday Offer
+      <span id="festiveBannerBadge" class="inline-flex items-center gap-1.5 bg-white/15 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Christmas Special
       </span>
-      <span>Use code <strong>SUN15</strong> at checkout for an extra <strong>15% OFF</strong> on all <strong>INR (Rs)</strong> orders · Personalized email delivery in 10 mins – 9 hrs.</span>
+      <span id="festiveBannerText">Use code <strong>XMAS16</strong> at checkout for an extra <strong>16% OFF</strong> on all <strong>INR (Rs)</strong> orders!</span>
+      <button type="button" id="rollOfferBtn" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition">
+        🎲 Spin Offer (9% / 13% / 16%)
+      </button>
     </div>
   </div>
 
@@ -474,7 +477,7 @@
                     <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Verified Compliant Catalog</div>
                     <div class="text-sm sm:text-base font-bold text-white">24 Creator Products + 4 Free Tools</div>
                   </div>
-                  <span class="shrink-0 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">SUN15: 15% OFF</span>
+                  <span id="heroOfferBadge" class="shrink-0 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">XMAS16: 16% OFF</span>
                 </div>
               </div>
             </div>
@@ -1247,7 +1250,7 @@
               <img src="${img}" alt="${escapeHtml(p.title)}" width="600" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-slate-950/30"></div>
               <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-tight shadow-xs">Code SUN15: 15% OFF</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-tight shadow-xs">Code ${ACTIVE_OFFER.code}: ${ACTIVE_OFFER.pct}% OFF</span>
                 <button type="button" data-action="wishlist" data-id="${p.id}" aria-label="${isWish ? 'Remove' : 'Save'} ${escapeHtml(p.title)} ${isWish ? 'from' : 'to'} wishlist" class="w-7 h-7 rounded-full ${isWish ? 'bg-rose-500 text-white' : 'bg-white/90 text-slate-700 hover:text-rose-500'} flex items-center justify-center shadow-sm transition text-sm">
                   ${isWish ? '♥' : '♡'}
                 </button>
@@ -1555,7 +1558,7 @@
             <img src="${getProductImage(p)}" alt="${p.title}" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/35"></div>
             <div class="absolute top-3 left-3 right-24 flex items-center flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-extrabold">Use Code SUN15</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-extrabold">Code ${ACTIVE_OFFER.code} (${ACTIVE_OFFER.pct}% OFF)</span>
               <span class="px-2.5 py-1 rounded-full bg-black/50 text-white text-[11px] sm:text-xs font-semibold">${p.tag}</span>
             </div>
             <button type="button" id="modalWishToggle" class="absolute top-3 right-3 px-3 py-1 rounded-full ${isWish ? 'bg-rose-500 text-white' : 'bg-white/90 text-slate-800'} text-xs font-bold shadow">
@@ -1727,10 +1730,11 @@
         return sum + (p ? p.price * item.qty : 0);
       }, 0);
 
-      let couponCode = state.appliedCoupon === 'SUN15' ? 'SUN15' : '';
+      let couponCode = resolveCouponPct(state.appliedCoupon) > 0 ? String(state.appliedCoupon).toUpperCase() : '';
       const getTotals = () => {
-        const discount = couponCode === 'SUN15' ? Math.round(subtotal * 0.15) : 0;
-        return { subtotal, discount, finalTotal: Math.max(0, subtotal - discount) };
+        const pct = resolveCouponPct(couponCode);
+        const discount = pct > 0 ? Math.round(subtotal * (pct / 100)) : 0;
+        return { subtotal, discount, pct, finalTotal: Math.max(0, subtotal - discount) };
       };
       const initTotals = getTotals();
 
@@ -1747,7 +1751,7 @@
               <span>${formatRs(initTotals.subtotal)}</span>
             </div>
             <div id="chkDiscountRow" class="${initTotals.discount > 0 ? '' : 'hidden'} flex justify-between text-xs font-bold text-emerald-700">
-              <span>Promo Code (SUN15 · 15% OFF)</span>
+              <span id="chkDiscountLabel">Promo Code (${escapeHtml(couponCode)} · ${initTotals.pct}% OFF)</span>
               <span id="chkDiscountAmt">−${formatRs(initTotals.discount)}</span>
             </div>
             <div class="pt-2 border-t border-slate-200 flex justify-between text-base font-black text-emerald-700">
@@ -1758,12 +1762,15 @@
 
           <!-- Live Promo Code Box -->
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2 min-w-0">
-            <label for="chkCouponInput" class="block text-xs font-bold text-emerald-950">Have a Promo Code? (Try <code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 text-emerald-800">SUN15</code> for 15% OFF)</label>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label for="chkCouponInput" class="block text-xs font-bold text-emerald-950">${escapeHtml(ACTIVE_OFFER.label)} · <code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200 text-emerald-800">${ACTIVE_OFFER.code}</code> (${ACTIVE_OFFER.pct}% OFF)</label>
+              <button type="button" id="quickUseFestiveBtn" class="text-[11px] font-bold text-emerald-700 hover:underline">Tap to Apply ${ACTIVE_OFFER.code}</button>
+            </div>
             <div class="flex gap-2 min-w-0">
-              <input type="text" id="chkCouponInput" value="${escapeHtml(couponCode)}" placeholder="Enter SUN15" class="flex-1 min-w-0 w-full px-3 py-2 text-xs sm:text-sm bg-white border border-emerald-200 rounded-lg outline-none focus:border-emerald-500 uppercase font-semibold" />
+              <input type="text" id="chkCouponInput" value="${escapeHtml(couponCode)}" placeholder="Enter ${ACTIVE_OFFER.code}" class="flex-1 min-w-0 w-full px-3 py-2 text-xs sm:text-sm bg-white border border-emerald-200 rounded-lg outline-none focus:border-emerald-500 uppercase font-semibold" />
               <button type="button" id="applyCouponBtn" class="shrink-0 px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-emerald-700 text-white text-xs font-bold transition">${couponCode ? 'Remove' : 'Apply'}</button>
             </div>
-            <div id="couponFeedback" class="text-[11px] font-semibold ${couponCode ? 'text-emerald-700' : 'text-slate-500'}">${couponCode ? 'SUN15 applied — 15% OFF deducted above!' : 'Discount updates your INR payable total live.'}</div>
+            <div id="couponFeedback" class="text-[11px] font-semibold ${couponCode ? 'text-emerald-700' : 'text-slate-500'}">${couponCode ? `${escapeHtml(couponCode)} applied — ${initTotals.pct}% OFF deducted above!` : 'Supports 9%, 13%, 16% festive codes & SUN15.'}</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1798,12 +1805,14 @@
       `);
 
       const syncCouponUi = () => {
-        const { discount, finalTotal } = getTotals();
+        const { discount, pct, finalTotal } = getTotals();
         const discRow = document.getElementById('chkDiscountRow');
+        const discLabel = document.getElementById('chkDiscountLabel');
         const discAmt = document.getElementById('chkDiscountAmt');
         const finalEl = document.getElementById('chkFinalTotal');
         const applyBtn = document.getElementById('applyCouponBtn');
         discRow.classList.toggle('hidden', discount <= 0);
+        if (discLabel && pct > 0) discLabel.textContent = `Promo Code (${couponCode} · ${pct}% OFF)`;
         discAmt.textContent = '−' + formatRs(discount);
         finalEl.textContent = formatRs(finalTotal);
         const cfBtn = document.getElementById('payCashfreeBtn');
@@ -1811,6 +1820,27 @@
         if (window.lucide) lucide.createIcons();
         applyBtn.textContent = couponCode ? 'Remove' : 'Apply';
       };
+
+      const applyCodeValue = (raw) => {
+        const inp = document.getElementById('chkCouponInput');
+        const fb = document.getElementById('couponFeedback');
+        const entered = String(raw || '').trim().toUpperCase();
+        const pct = resolveCouponPct(entered);
+        if (pct > 0) {
+          couponCode = entered;
+          state.appliedCoupon = entered;
+          inp.value = entered;
+          fb.className = 'text-[11px] font-semibold text-emerald-700';
+          fb.textContent = `${entered} applied — ${pct}% OFF deducted above!`;
+          syncCouponUi();
+        } else {
+          fb.className = 'text-[11px] font-semibold text-rose-600';
+          fb.textContent = `Invalid code. Try ${ACTIVE_OFFER.code} (${ACTIVE_OFFER.pct}% OFF) or SUN15.`;
+        }
+      };
+
+      const quickFestiveBtn = document.getElementById('quickUseFestiveBtn');
+      if (quickFestiveBtn) quickFestiveBtn.addEventListener('click', () => applyCodeValue(ACTIVE_OFFER.code));
 
       document.getElementById('applyCouponBtn').addEventListener('click', () => {
         const inp = document.getElementById('chkCouponInput');
@@ -1824,17 +1854,7 @@
           syncCouponUi();
           return;
         }
-        const entered = inp.value.trim().toUpperCase();
-        if (entered === 'SUN15') {
-          couponCode = 'SUN15';
-          state.appliedCoupon = 'SUN15';
-          fb.className = 'text-[11px] font-semibold text-emerald-700';
-          fb.textContent = 'SUN15 applied — 15% OFF deducted above!';
-          syncCouponUi();
-        } else {
-          fb.className = 'text-[11px] font-semibold text-rose-600';
-          fb.textContent = 'Invalid code. Use SUN15 for 15% OFF.';
-        }
+        applyCodeValue(inp.value);
       });
 
       const payCashfreeBtn = document.getElementById('payCashfreeBtn');
@@ -2066,6 +2086,73 @@
         document.querySelectorAll('[data-acc-unwish]').forEach(b => b.addEventListener('click', () => { toggleWishlist(b.dataset.accUnwish); renderTab('wishlist'); }));
       };
       renderTab(defaultTab);
+    }
+
+    const OFFER_TIERS = [9, 13, 16];
+    const COUPON_PREFIXES = {
+      XMAS: 'Christmas Special',
+      NEWYEAR: 'New Year Celebration',
+      REPUBLIC: 'Republic Day Week',
+      LOVE: "Valentine's Creator Week",
+      EASTER: 'Easter & Spring Festival',
+      FREEDOM: 'Independence Day Week',
+      DIWALI: 'Diwali Mega Festival',
+      BFCM: 'Black Friday & Cyber Week',
+      SPECIAL: 'Special Creator Week'
+    };
+
+    function getCurrentFestivalSeason(date = new Date()) {
+      const m = date.getMonth() + 1;
+      const d = date.getDate();
+      if (m === 12 && d >= 10 && d <= 26) return { prefix: 'XMAS', label: '🎄 Christmas Special' };
+      if ((m === 12 && d >= 27) || (m === 1 && d <= 5)) return { prefix: 'NEWYEAR', label: '🎆 New Year Celebration' };
+      if (m === 1 && d >= 20 && d <= 28) return { prefix: 'REPUBLIC', label: '🇮🇳 Republic Day Week' };
+      if (m === 2 && d >= 7 && d <= 15) return { prefix: 'LOVE', label: "❤️ Valentine's Creator Week" };
+      if ((m === 3 && d >= 20) || (m === 4 && d <= 25)) return { prefix: 'EASTER', label: '🐣 Easter & Spring Festival' };
+      if (m === 8 && d >= 10 && d <= 18) return { prefix: 'FREEDOM', label: '🇮🇳 Independence Day Week' };
+      if ((m === 10 && d >= 15) || (m === 11 && d <= 15)) return { prefix: 'DIWALI', label: '🪔 Diwali Mega Festival' };
+      if ((m === 11 && d >= 20) || (m === 12 && d <= 2)) return { prefix: 'BFCM', label: '⚡ Black Friday & Cyber Week' };
+      return { prefix: 'SPECIAL', label: '✨ Special Creator Week' };
+    }
+
+    function initActiveFestiveOffer(forceNewRoll = false) {
+      const season = getCurrentFestivalSeason();
+      const storageKey = 'cb_lucky_offer_v1';
+      let pct = null;
+      if (!forceNewRoll) {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+          if (saved && saved.prefix === season.prefix && OFFER_TIERS.includes(saved.pct)) {
+            pct = saved.pct;
+          }
+        } catch {}
+      }
+      if (!pct) {
+        pct = OFFER_TIERS[Math.floor(Math.random() * OFFER_TIERS.length)];
+        try { localStorage.setItem(storageKey, JSON.stringify({ prefix: season.prefix, pct })); } catch {}
+      }
+      return { prefix: season.prefix, label: season.label, pct, code: `${season.prefix}${pct}` };
+    }
+
+    let ACTIVE_OFFER = initActiveFestiveOffer(false);
+
+    function resolveCouponPct(code) {
+      const c = String(code || '').trim().toUpperCase();
+      if (!c) return 0;
+      if (c === 'SUN15') return 15;
+      const m = c.match(/^(XMAS|NEWYEAR|REPUBLIC|LOVE|EASTER|FREEDOM|DIWALI|BFCM|SPECIAL)(9|13|16)$/);
+      return m ? Number(m[2]) : 0;
+    }
+
+    function syncOfferUiAcrossPage() {
+      const badgeEl = document.getElementById('festiveBannerBadge');
+      const textEl = document.getElementById('festiveBannerText');
+      const heroEl = document.getElementById('heroOfferBadge');
+      const cartSubEl = document.getElementById('cartDrawerSub');
+      if (badgeEl) badgeEl.textContent = ACTIVE_OFFER.label;
+      if (textEl) textEl.innerHTML = `Unlocked <strong>${ACTIVE_OFFER.pct}% OFF</strong> with code <strong>${ACTIVE_OFFER.code}</strong> on all <strong>INR (Rs)</strong> orders!`;
+      if (heroEl) heroEl.textContent = `${ACTIVE_OFFER.code}: ${ACTIVE_OFFER.pct}% OFF`;
+      if (cartSubEl) cartSubEl.textContent = `All prices in INR (Rs) · Apply ${ACTIVE_OFFER.code} (${ACTIVE_OFFER.pct}% OFF) at checkout`;
     }
 
     const STORE_EMAIL = 'support.creatorbazaar@gmail.com';
@@ -2751,6 +2838,16 @@
       });
 
       // Header, Drawer, Modal & Support Triggers
+      syncOfferUiAcrossPage();
+      const rollOfferBtn = document.getElementById('rollOfferBtn');
+      if (rollOfferBtn) {
+        rollOfferBtn.addEventListener('click', () => {
+          ACTIVE_OFFER = initActiveFestiveOffer(true);
+          syncOfferUiAcrossPage();
+          renderStorefront();
+          showToast(`${ACTIVE_OFFER.label}: Unlocked ${ACTIVE_OFFER.pct}% OFF (${ACTIVE_OFFER.code})!`);
+        });
+      }
       document.getElementById('cartBtn').addEventListener('click', openCartDrawer);
       document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
       document.getElementById('cartDrawerBackdrop').addEventListener('click', e => { if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer(); });
