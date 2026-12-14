@@ -1691,17 +1691,17 @@
         const itemsSummary = items.map(i => `${i.title} (x${i.qty}) - ${formatRs(i.price * i.qty)}`).join('\n');
 
         await sendToStoreEmail(`New Order ${orderId} - ${formatRs(finalTotal)}`, {
-          Order_ID: orderId,
-          Customer_Name: name,
-          Delivery_Email: email,
-          Phone_WhatsApp: phone || 'Not provided',
-          Payment_Method: method,
-          UPI_UTR_Ref: utr || 'Awaiting payment link / verification',
-          Coupon: couponCode || 'None',
-          Discount_INR: discount > 0 ? formatRs(discount) : 'Rs 0',
-          Net_Payable_INR: formatRs(finalTotal),
-          Items: itemsSummary
-        }, email);
+          refId: orderId,
+          kind: 'order',
+          name,
+          email,
+          phone: phone || '',
+          paymentMethod: method,
+          utr: utr || '',
+          coupon: couponCode || '',
+          amountInr: formatRs(finalTotal),
+          details: itemsSummary + (discount > 0 ? `\nDiscount: -${formatRs(discount)} (${couponCode})` : '')
+        });
 
         state.orders.unshift({
           id: orderId,
@@ -1802,12 +1802,12 @@
         const qNotes = document.getElementById('qNotes').value.trim();
 
         await sendToStoreEmail(`Custom Quote ${ref} - ${itemTitle}`, {
-          Quote_Ref: ref,
-          Listing: itemTitle,
-          Name: qName,
-          Contact: qPhone,
-          Budget_INR: qBudget,
-          Requirements: qNotes
+          refId: ref,
+          kind: 'quote',
+          name: qName,
+          phone: qPhone,
+          amountInr: qBudget,
+          details: `Listing: ${itemTitle}\nRequirements: ${qNotes}`
         });
 
         const quoteMailto = buildStoreMailto(
@@ -1881,16 +1881,13 @@
     }
 
     const STORE_EMAIL = 'support.creatorbazaar@gmail.com';
-    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${STORE_EMAIL}`;
 
-    async function sendToStoreEmail(subject, payload, replyTo = '') {
+    async function sendToStoreEmail(subject, payload) {
       try {
-        const body = { _subject: subject, _template: 'table', _captcha: 'false', ...payload };
-        if (replyTo) body._replyto = replyTo;
-        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        const res = await fetch('/api/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(body)
+          body: JSON.stringify({ subject, ...payload })
         });
         return res.ok;
       } catch (err) {
@@ -1951,9 +1948,11 @@
         btn.disabled = true;
         btn.textContent = 'Sending...';
         await sendToStoreEmail('Creator Bazaar Quick Support Inquiry', {
-          Customer_Email: replyEmail,
-          Message: prev.value
-        }, replyEmail);
+          refId: 'SUP-' + Math.floor(10000 + Math.random() * 90000),
+          kind: 'support',
+          email: replyEmail,
+          details: prev.value
+        });
         showToast('Inquiry sent to support.creatorbazaar@gmail.com!');
         closeModal();
       });
@@ -2599,10 +2598,11 @@
         btn.textContent = 'Sending...';
 
         await sendToStoreEmail(`Support Desk: ${topic || 'General Inquiry'}`, {
-          Customer_Email: email,
-          Topic_or_Order_ID: topic || 'General',
-          Message: message
-        }, email);
+          refId: 'CNT-' + Math.floor(10000 + Math.random() * 90000),
+          kind: 'contact',
+          email,
+          details: `Topic/Order: ${topic || 'General'}\n\n${message}`
+        });
 
         btn.disabled = false;
         btn.innerHTML = origHtml;
