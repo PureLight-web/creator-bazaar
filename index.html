@@ -1975,9 +1975,10 @@
 
     const OFFER_TIERS = [9, 13, 16];
 
-    function getCurrentFestivalSeason(date = new Date()) {
-      const m = date.getMonth() + 1;
-      const d = date.getDate();
+    function getCurrentFestivalSeason(now = new Date()) {
+      const ist = new Date(now.getTime() + 19800000);
+      const m = ist.getUTCMonth() + 1;
+      const d = ist.getUTCDate();
       if (m === 12 && d >= 10 && d <= 26) return { prefix: 'XMAS', label: '🎄 Christmas Special' };
       if ((m === 12 && d >= 27) || (m === 1 && d <= 5)) return { prefix: 'NEWYEAR', label: '🎆 New Year Celebration' };
       if (m === 1 && d >= 20 && d <= 28) return { prefix: 'REPUBLIC', label: '🇮🇳 Republic Day Week' };
@@ -1989,10 +1990,11 @@
       return { prefix: 'WEEK', label: '✨ Weekly Creator Offer' };
     }
 
-    function initActiveFestiveOffer(date = new Date()) {
-      const season = getCurrentFestivalSeason(date);
-      const startOfYear = new Date(date.getFullYear(), 0, 0);
-      const dayOfYear = Math.floor((date - startOfYear) / 86400000);
+    function initActiveFestiveOffer(now = new Date()) {
+      const ist = new Date(now.getTime() + 19800000);
+      const season = getCurrentFestivalSeason(now);
+      const startOfYear = new Date(Date.UTC(ist.getUTCFullYear(), 0, 0));
+      const dayOfYear = Math.floor((ist - startOfYear) / 86400000);
       const pct = OFFER_TIERS[dayOfYear % OFFER_TIERS.length];
       return { prefix: season.prefix, label: season.label, pct, code: `${season.prefix}${pct}` };
     }

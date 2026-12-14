@@ -9,9 +9,11 @@ const SERVER_CATALOG = Object.freeze({
 
 const OFFER_TIERS = [9, 13, 16];
 
-function getActiveServerOffer(date = new Date()) {
-  const m = date.getUTCMonth() + 1;
-  const d = date.getUTCDate();
+function getActiveServerOffer(now = new Date()) {
+  // Use IST (UTC+05:30) consistently with the storefront
+  const ist = new Date(now.getTime() + 19800000);
+  const m = ist.getUTCMonth() + 1;
+  const d = ist.getUTCDate();
   let prefix = 'WEEK';
   if (m === 12 && d >= 10 && d <= 26) prefix = 'XMAS';
   else if ((m === 12 && d >= 27) || (m === 1 && d <= 5)) prefix = 'NEWYEAR';
@@ -22,8 +24,8 @@ function getActiveServerOffer(date = new Date()) {
   else if ((m === 10 && d >= 15) || (m === 11 && d <= 15)) prefix = 'DIWALI';
   else if ((m === 11 && d >= 20) || (m === 12 && d <= 2)) prefix = 'BFCM';
 
-  const startOfYear = new Date(Date.UTC(date.getUTCFullYear(), 0, 0));
-  const dayOfYear = Math.floor((date - startOfYear) / 86400000);
+  const startOfYear = new Date(Date.UTC(ist.getUTCFullYear(), 0, 0));
+  const dayOfYear = Math.floor((ist - startOfYear) / 86400000);
   const pct = OFFER_TIERS[dayOfYear % OFFER_TIERS.length];
   return { code: `${prefix}${pct}`, pct };
 }
