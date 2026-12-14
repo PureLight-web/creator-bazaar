@@ -1196,7 +1196,7 @@
     function formatUsd(num) {
       if (num === null || num === undefined || Number.isNaN(num)) return '';
       const usd = (Number(num) / INR_TO_USD).toFixed(2);
-      return `~$${usd} USD`;
+      return `$${usd} USD`;
     }
 
     function calcDiscountPct(price, orig) {
@@ -1245,11 +1245,16 @@
         : (p.sold ? `<span class="text-slate-500 font-medium">${p.sold} sold</span>` : `<span class="text-emerald-700 font-medium">Verified Listing</span>`);
 
       const priceHtml = p.price !== null
-        ? `<div class="flex items-baseline gap-2 flex-wrap">
-             <span class="text-lg font-black text-slate-950">${formatRs(p.price)}</span>
-             <span class="text-xs font-semibold text-slate-500">(${formatUsd(p.price)})</span>
-             ${p.orig ? `<span class="text-xs text-slate-400 line-through">${formatRs(p.orig)}</span>` : ''}
-             ${discPct ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md">-${discPct}%</span>` : ''}
+        ? `<div class="space-y-0.5">
+             <div class="flex items-baseline gap-2 flex-wrap">
+               <span class="text-lg font-black text-slate-950">${formatRs(p.price)}</span>
+               ${p.orig ? `<span class="text-xs text-slate-400 line-through">${formatRs(p.orig)}</span>` : ''}
+               ${discPct ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md">-${discPct}%</span>` : ''}
+             </div>
+             <div class="flex items-baseline gap-1.5 flex-wrap text-xs">
+               <span class="font-bold text-slate-700">${formatUsd(p.price)}</span>
+               ${p.orig ? `<span class="text-[11px] text-slate-400 line-through">${formatUsd(p.orig)}</span>` : ''}
+             </div>
            </div>`
         : `<div class="text-base font-extrabold text-indigo-700">Contact for price</div>`;
 
@@ -1555,13 +1560,18 @@
       const isWish = state.wishlist.has(p.id);
 
       const priceBlock = p.price !== null
-        ? `<div class="flex items-baseline gap-2.5 flex-wrap">
-             <span class="text-2xl sm:text-3xl font-black text-slate-950">${formatRs(p.price)}</span>
-             <span class="text-sm font-bold text-slate-500">(${formatUsd(p.price)})</span>
-             ${p.orig ? `<span class="text-sm text-slate-400 line-through">${formatRs(p.orig)}</span>` : ''}
-             ${discPct ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Save ${discPct}% (INR)</span>` : ''}
+        ? `<div class="space-y-1">
+             <div class="flex items-baseline gap-2.5 flex-wrap">
+               <span class="text-2xl sm:text-3xl font-black text-slate-950">${formatRs(p.price)}</span>
+               ${p.orig ? `<span class="text-sm text-slate-400 line-through">${formatRs(p.orig)}</span>` : ''}
+               ${discPct ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Save ${discPct}%</span>` : ''}
+             </div>
+             <div class="flex items-baseline gap-2 flex-wrap text-sm">
+               <span class="font-bold text-slate-700">${formatUsd(p.price)}</span>
+               ${p.orig ? `<span class="text-xs text-slate-400 line-through">${formatUsd(p.orig)}</span>` : ''}
+             </div>
            </div>`
-        : `<div class="text-xl font-black text-indigo-700">Contact for Custom INR Quote</div>`;
+        : `<div class="text-xl font-black text-indigo-700">Contact for Custom INR / USD Quote</div>`;
 
       const ctaBlock = p.price !== null
         ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
