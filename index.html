@@ -333,10 +333,7 @@
       <span id="festiveBannerBadge" class="inline-flex items-center gap-1.5 bg-white/15 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide">
         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Christmas Special
       </span>
-      <span id="festiveBannerText">Use code <strong>XMAS16</strong> at checkout for an extra <strong>16% OFF</strong> on all <strong>INR (Rs)</strong> orders!</span>
-      <button type="button" id="rollOfferBtn" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition">
-        🎲 Spin Offer (9% / 13% / 16%)
-      </button>
+      <span id="festiveBannerText">Today's Offer: Use code <strong>XMAS13</strong> at checkout for <strong>13% OFF</strong> on all <strong>INR (Rs)</strong> orders!</span>
     </div>
   </div>
 
@@ -1770,7 +1767,7 @@
               <input type="text" id="chkCouponInput" value="${escapeHtml(couponCode)}" placeholder="Enter ${ACTIVE_OFFER.code}" class="flex-1 min-w-0 w-full px-3 py-2 text-xs sm:text-sm bg-white border border-emerald-200 rounded-lg outline-none focus:border-emerald-500 uppercase font-semibold" />
               <button type="button" id="applyCouponBtn" class="shrink-0 px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-emerald-700 text-white text-xs font-bold transition">${couponCode ? 'Remove' : 'Apply'}</button>
             </div>
-            <div id="couponFeedback" class="text-[11px] font-semibold ${couponCode ? 'text-emerald-700' : 'text-slate-500'}">${couponCode ? `${escapeHtml(couponCode)} applied — ${initTotals.pct}% OFF deducted above!` : 'Supports 9%, 13%, 16% festive codes & SUN15.'}</div>
+            <div id="couponFeedback" class="text-[11px] font-semibold ${couponCode ? 'text-emerald-700' : 'text-slate-500'}">${couponCode ? `${escapeHtml(couponCode)} applied — ${initTotals.pct}% OFF deducted above!` : `Only 1 promo code per checkout (${ACTIVE_OFFER.code} for ${ACTIVE_OFFER.pct}% OFF).`}</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1835,7 +1832,7 @@
           syncCouponUi();
         } else {
           fb.className = 'text-[11px] font-semibold text-rose-600';
-          fb.textContent = `Invalid code. Try ${ACTIVE_OFFER.code} (${ACTIVE_OFFER.pct}% OFF) or SUN15.`;
+          fb.textContent = `Invalid or expired code. Active code: ${ACTIVE_OFFER.code} (${ACTIVE_OFFER.pct}% OFF).`;
         }
       };
 
@@ -2089,17 +2086,6 @@
     }
 
     const OFFER_TIERS = [9, 13, 16];
-    const COUPON_PREFIXES = {
-      XMAS: 'Christmas Special',
-      NEWYEAR: 'New Year Celebration',
-      REPUBLIC: 'Republic Day Week',
-      LOVE: "Valentine's Creator Week",
-      EASTER: 'Easter & Spring Festival',
-      FREEDOM: 'Independence Day Week',
-      DIWALI: 'Diwali Mega Festival',
-      BFCM: 'Black Friday & Cyber Week',
-      SPECIAL: 'Special Creator Week'
-    };
 
     function getCurrentFestivalSeason(date = new Date()) {
       const m = date.getMonth() + 1;
@@ -2112,36 +2098,22 @@
       if (m === 8 && d >= 10 && d <= 18) return { prefix: 'FREEDOM', label: '🇮🇳 Independence Day Week' };
       if ((m === 10 && d >= 15) || (m === 11 && d <= 15)) return { prefix: 'DIWALI', label: '🪔 Diwali Mega Festival' };
       if ((m === 11 && d >= 20) || (m === 12 && d <= 2)) return { prefix: 'BFCM', label: '⚡ Black Friday & Cyber Week' };
-      return { prefix: 'SPECIAL', label: '✨ Special Creator Week' };
+      return { prefix: 'WEEK', label: '✨ Weekly Creator Offer' };
     }
 
-    function initActiveFestiveOffer(forceNewRoll = false) {
-      const season = getCurrentFestivalSeason();
-      const storageKey = 'cb_lucky_offer_v1';
-      let pct = null;
-      if (!forceNewRoll) {
-        try {
-          const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
-          if (saved && saved.prefix === season.prefix && OFFER_TIERS.includes(saved.pct)) {
-            pct = saved.pct;
-          }
-        } catch {}
-      }
-      if (!pct) {
-        pct = OFFER_TIERS[Math.floor(Math.random() * OFFER_TIERS.length)];
-        try { localStorage.setItem(storageKey, JSON.stringify({ prefix: season.prefix, pct })); } catch {}
-      }
+    function initActiveFestiveOffer(date = new Date()) {
+      const season = getCurrentFestivalSeason(date);
+      const startOfYear = new Date(date.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((date - startOfYear) / 86400000);
+      const pct = OFFER_TIERS[dayOfYear % OFFER_TIERS.length];
       return { prefix: season.prefix, label: season.label, pct, code: `${season.prefix}${pct}` };
     }
 
-    let ACTIVE_OFFER = initActiveFestiveOffer(false);
+    const ACTIVE_OFFER = initActiveFestiveOffer();
 
     function resolveCouponPct(code) {
       const c = String(code || '').trim().toUpperCase();
-      if (!c) return 0;
-      if (c === 'SUN15') return 15;
-      const m = c.match(/^(XMAS|NEWYEAR|REPUBLIC|LOVE|EASTER|FREEDOM|DIWALI|BFCM|SPECIAL)(9|13|16)$/);
-      return m ? Number(m[2]) : 0;
+      return c === ACTIVE_OFFER.code ? ACTIVE_OFFER.pct : 0;
     }
 
     function syncOfferUiAcrossPage() {
@@ -2150,9 +2122,9 @@
       const heroEl = document.getElementById('heroOfferBadge');
       const cartSubEl = document.getElementById('cartDrawerSub');
       if (badgeEl) badgeEl.textContent = ACTIVE_OFFER.label;
-      if (textEl) textEl.innerHTML = `Unlocked <strong>${ACTIVE_OFFER.pct}% OFF</strong> with code <strong>${ACTIVE_OFFER.code}</strong> on all <strong>INR (Rs)</strong> orders!`;
+      if (textEl) textEl.innerHTML = `Use code <strong>${ACTIVE_OFFER.code}</strong> at checkout for <strong>${ACTIVE_OFFER.pct}% OFF</strong> on all <strong>INR (Rs)</strong> orders!`;
       if (heroEl) heroEl.textContent = `${ACTIVE_OFFER.code}: ${ACTIVE_OFFER.pct}% OFF`;
-      if (cartSubEl) cartSubEl.textContent = `All prices in INR (Rs) · Apply ${ACTIVE_OFFER.code} (${ACTIVE_OFFER.pct}% OFF) at checkout`;
+      if (cartSubEl) cartSubEl.textContent = `All prices in INR (Rs) · Use ${ACTIVE_OFFER.code} (${ACTIVE_OFFER.pct}% OFF) at checkout`;
     }
 
     const STORE_EMAIL = 'support.creatorbazaar@gmail.com';
@@ -2839,15 +2811,6 @@
 
       // Header, Drawer, Modal & Support Triggers
       syncOfferUiAcrossPage();
-      const rollOfferBtn = document.getElementById('rollOfferBtn');
-      if (rollOfferBtn) {
-        rollOfferBtn.addEventListener('click', () => {
-          ACTIVE_OFFER = initActiveFestiveOffer(true);
-          syncOfferUiAcrossPage();
-          renderStorefront();
-          showToast(`${ACTIVE_OFFER.label}: Unlocked ${ACTIVE_OFFER.pct}% OFF (${ACTIVE_OFFER.code})!`);
-        });
-      }
       document.getElementById('cartBtn').addEventListener('click', openCartDrawer);
       document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
       document.getElementById('cartDrawerBackdrop').addEventListener('click', e => { if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer(); });
