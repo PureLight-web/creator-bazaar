@@ -367,12 +367,8 @@
           </button>
         </div>
 
-        <!-- Images, Account & Cart -->
+        <!-- Account & Cart -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button type="button" id="imageManagerBtn" title="Upload or manage listing images" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-semibold transition">
-            <i data-lucide="image-plus" class="w-4 h-4"></i>
-            <span class="hidden lg:inline">Images (24)</span>
-          </button>
           <button type="button" id="accountBtn" class="relative inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
             <i data-lucide="user-round" class="w-4 h-4"></i>
             <span class="hidden md:inline">Account</span>
@@ -1171,9 +1167,17 @@
       reader.readAsDataURL(file);
     }
 
+    const INR_TO_USD = 84;
+
     function formatRs(num) {
       if (num === null || num === undefined || Number.isNaN(num)) return 'Contact for price';
       return 'Rs ' + Number(num).toLocaleString('en-IN');
+    }
+
+    function formatUsd(num) {
+      if (num === null || num === undefined || Number.isNaN(num)) return '';
+      const usd = (Number(num) / INR_TO_USD).toFixed(2);
+      return `~$${usd} USD`;
     }
 
     function calcDiscountPct(price, orig) {
@@ -1224,6 +1228,7 @@
       const priceHtml = p.price !== null
         ? `<div class="flex items-baseline gap-2 flex-wrap">
              <span class="text-lg font-black text-slate-950">${formatRs(p.price)}</span>
+             <span class="text-xs font-semibold text-slate-500">(${formatUsd(p.price)})</span>
              ${p.orig ? `<span class="text-xs text-slate-400 line-through">${formatRs(p.orig)}</span>` : ''}
              ${discPct ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md">-${discPct}%</span>` : ''}
            </div>`
@@ -1533,6 +1538,7 @@
       const priceBlock = p.price !== null
         ? `<div class="flex items-baseline gap-2.5 flex-wrap">
              <span class="text-2xl sm:text-3xl font-black text-slate-950">${formatRs(p.price)}</span>
+             <span class="text-sm font-bold text-slate-500">(${formatUsd(p.price)})</span>
              ${p.orig ? `<span class="text-sm text-slate-400 line-through">${formatRs(p.orig)}</span>` : ''}
              ${discPct ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Save ${discPct}% (INR)</span>` : ''}
            </div>`
@@ -1585,18 +1591,6 @@
           </div>
 
           ${ctaBlock}
-
-          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-slate-500 font-medium">${state.customImages[p.id] ? 'Custom image uploaded for this listing' : 'Want to use your own thumbnail for this listing?'}</span>
-            <div class="flex items-center gap-2">
-              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 font-semibold transition">
-                <i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-600"></i>
-                Upload Image
-                <input type="file" id="modalImgUploadInput" accept="image/*" class="sr-only" />
-              </label>
-              ${state.customImages[p.id] ? `<button type="button" id="modalResetImgBtn" class="px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 font-semibold">Reset</button>` : ''}
-            </div>
-          </div>
         </div>
       `);
 
@@ -1613,110 +1607,6 @@
       if (buyBtn) buyBtn.addEventListener('click', () => { addToCart(p.id, false); closeModal(); openCheckoutModal(); });
       const quoteBtn = document.getElementById('modalQuoteBtn');
       if (quoteBtn) quoteBtn.addEventListener('click', () => openQuoteModal(p.id));
-      const upInput = document.getElementById('modalImgUploadInput');
-      if (upInput) {
-        upInput.addEventListener('change', e => {
-          const f = e.target.files && e.target.files[0];
-          if (!f) return;
-          resizeAndSaveUploadedImage(f, p.id, () => {
-            showToast('Listing image updated!');
-            openProductModal(p.id);
-          });
-        });
-      }
-      const resetImgBtn = document.getElementById('modalResetImgBtn');
-      if (resetImgBtn) {
-        resetImgBtn.addEventListener('click', () => {
-          delete state.customImages[p.id];
-          persistState();
-          renderView();
-          showToast('Restored default listing image');
-          openProductModal(p.id);
-        });
-      }
-    }
-
-    function openImageManagerModal(filterCat = 'all', query = '') {
-      const customCount = Object.keys(state.customImages).length;
-      const q = query.trim().toLowerCase();
-      const items = PRODUCTS.filter(p => (filterCat === 'all' || p.category === filterCat) && (!q || p.title.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)));
-
-      openModal('Listing Image Manager (All 24 Listings)', `
-        <div class="space-y-4">
-          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-sm font-extrabold text-emerald-950">24 / 24 listings have artwork attached</div>
-              <div class="text-xs text-emerald-800 mt-0.5">${customCount} custom uploaded · Upload your own images below for any listing</div>
-            </div>
-            <div class="flex items-center gap-2">
-              ${customCount > 0 ? `<button type="button" id="resetAllCustomImgsBtn" class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-600 text-xs font-bold hover:bg-rose-50">Reset All (${customCount})</button>` : ''}
-              <button type="button" id="exportCatalogJsonBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-700 text-white text-xs font-bold">Export Images JSON</button>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input type="text" id="imgMgrSearch" value="${escapeHtml(query)}" placeholder="Filter listings by title or ID (e.g. r1, c1, s3, Motivation)..." class="flex-1 px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl outline-none focus:border-emerald-500" />
-            <select id="imgMgrCat" class="px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white font-medium">
-              <option value="all" ${filterCat === 'all' ? 'selected' : ''}>All Categories (24)</option>
-              <option value="reels" ${filterCat === 'reels' ? 'selected' : ''}>Reels Bundles (19)</option>
-              <option value="courses" ${filterCat === 'courses' ? 'selected' : ''}>Courses (2)</option>
-              <option value="services" ${filterCat === 'services' ? 'selected' : ''}>Creative Services (3)</option>
-            </select>
-          </div>
-
-          <div class="space-y-2 max-h-[48vh] overflow-y-auto pr-1">
-            ${items.map(p => `
-              <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex items-center gap-3">
-                <img src="${getProductImage(p)}" alt="${escapeHtml(p.title)}" width="64" height="48" loading="lazy" class="w-16 h-12 rounded-lg object-cover shrink-0 bg-slate-900 border border-slate-200" />
-                <div class="flex-1 min-w-0">
-                  <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.title)}</div>
-                  <div class="text-[11px] text-slate-500">${escapeHtml(p.categoryLabel)} · ${formatRs(p.price)} ${state.customImages[p.id] ? '· <span class="text-emerald-700 font-bold">Custom</span>' : ''}</div>
-                </div>
-                <label class="cursor-pointer shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white text-[11px] font-bold transition">
-                  Upload
-                  <input type="file" data-mgr-upload="${p.id}" accept="image/*" class="sr-only" />
-                </label>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `);
-
-      document.getElementById('imgMgrCat').addEventListener('change', e => openImageManagerModal(e.target.value, document.getElementById('imgMgrSearch').value));
-      document.getElementById('imgMgrSearch').addEventListener('input', e => openImageManagerModal(document.getElementById('imgMgrCat').value, e.target.value));
-      document.querySelectorAll('[data-mgr-upload]').forEach(inp => {
-        inp.addEventListener('change', e => {
-          const f = e.target.files && e.target.files[0];
-          if (!f) return;
-          resizeAndSaveUploadedImage(f, inp.dataset.mgrUpload, () => {
-            showToast('Updated image for listing ' + inp.dataset.mgrUpload.toUpperCase());
-            openImageManagerModal(document.getElementById('imgMgrCat').value, document.getElementById('imgMgrSearch').value);
-          });
-        });
-      });
-      const resetAll = document.getElementById('resetAllCustomImgsBtn');
-      if (resetAll) {
-        resetAll.addEventListener('click', () => {
-          state.customImages = {};
-          persistState();
-          renderView();
-          showToast('All listing images reset to defaults');
-          openImageManagerModal(filterCat, query);
-        });
-      }
-      document.getElementById('exportCatalogJsonBtn').addEventListener('click', () => {
-        const payload = PRODUCTS.map(p => ({ id: p.id, title: p.title, category: p.categoryLabel, price_inr: p.price, original_price_inr: p.orig, image_data_uri: getProductImage(p) }));
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'creator_bazaar_24_safe_listings_with_images.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Exported all 24 safe listings with images!');
-      });
     }
 
     function openCheckoutModal() {
@@ -1753,7 +1643,7 @@
             </div>
             <div class="pt-2 border-t border-slate-200 flex justify-between text-base font-black text-emerald-700">
               <span>Net Payable (INR)</span>
-              <span id="chkFinalTotal">${formatRs(initTotals.finalTotal)}</span>
+              <span id="chkFinalTotal">${formatRs(initTotals.finalTotal)} <span class="text-xs font-semibold text-slate-500">(${formatUsd(initTotals.finalTotal)})</span></span>
             </div>
           </div>
 
@@ -1811,7 +1701,7 @@
         discRow.classList.toggle('hidden', discount <= 0);
         if (discLabel && pct > 0) discLabel.textContent = `Promo Code (${couponCode} · ${pct}% OFF)`;
         discAmt.textContent = '−' + formatRs(discount);
-        finalEl.textContent = formatRs(finalTotal);
+        finalEl.innerHTML = `${formatRs(finalTotal)} <span class="text-xs font-semibold text-slate-500">(${formatUsd(finalTotal)})</span>`;
         const cfBtn = document.getElementById('payCashfreeBtn');
         if (cfBtn) cfBtn.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4"></i> Pay Now via Cashfree · ${formatRs(finalTotal)}`;
         if (window.lucide) lucide.createIcons();
@@ -1880,13 +1770,11 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              refId: orderId,
+              items: state.cart.map(c => ({ id: c.id, qty: c.qty })),
+              coupon: couponCode || '',
               name,
               email,
-              phone,
-              amount: finalTotal,
-              coupon: couponCode || '',
-              details: itemsSummary
+              phone
             })
           });
           const data = await res.json();
@@ -2816,7 +2704,6 @@
       document.getElementById('cartDrawerBackdrop').addEventListener('click', e => { if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer(); });
       document.getElementById('proceedCheckoutBtn').addEventListener('click', openCheckoutModal);
 
-      document.getElementById('imageManagerBtn').addEventListener('click', () => openImageManagerModal('all', ''));
       document.getElementById('accountBtn').addEventListener('click', () => openAccountModal('wishlist'));
       document.getElementById('footerOrdersBtn').addEventListener('click', () => openAccountModal('orders'));
 
