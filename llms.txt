@@ -1,44 +1,53 @@
 # Creator Bazaar
 
-> Creator Bazaar (https://creatorbazaar.pages.dev/) is an Indian INR-priced digital creator marketplace offering 24 verified reels bundles, creator monetization courses, done-for-you AI video, YouTube & web services, and 4 free browser creator tools.
+> Creator Bazaar (https://creatorbazaar.pages.dev/) is an Indian INR & USD digital creator marketplace offering 28 verified products: 19 reels bundles, 2 creator courses, 3 done-for-you AI video/YouTube/web services, 4 Windows Video Clipper software licenses, and 4 free browser creator tools.
 
 ## Key Facts
 - **Website:** https://creatorbazaar.pages.dev/
 - **Gumroad Store:** https://sarmayalabs.gumroad.com/
 - **Support Email:** support.creatorbazaar@gmail.com
-- **Currency:** Indian Rupees (INR / Rs)
-- **Payment Methods:** Cashfree (UPI, Google Pay, PhonePe, Paytm, Cards, NetBanking), Gumroad Checkout, and Manual UPI/UTR
-- **Promo Code:** `SUN15` (15% OFF eligible INR orders)
-- **Delivery SLA:** Instant Order Confirmation PDF + personalized fulfillment email with verified links/onboarding brief within **10 minutes to 9 hours**
-- **Guarantee:** 24-Hour File Replacement Guarantee for any broken or incomplete link
+- **Currencies:** Indian Rupees (INR / Rs) + USD equivalent display
+- **Payment Methods:** Cashfree (UPI, Google Pay, PhonePe, Paytm, Cards, NetBanking) & Gumroad Checkout (USD/International Cards/Apple Pay/PayPal)
+- **Promo Policy:** Daily/occasion single promo code (9%, 13%, or 16% OFF)
+- **Delivery SLA:** Instant Order Confirmation PDF + personalized fulfillment email within **10 minutes to 9 hours**
+- **Guarantee:** 24-Hour File Replacement Guarantee
 
-## Flagship Products (Live on Website & Gumroad)
-1. **50,000+ Social Media Reels Mega Vault** — Rs 849 (Gumroad: https://sarmayalabs.gumroad.com/l/cbwhid)
-2. **3,000+ AI Talking Object Reels Bundle** — Rs 425 (Gumroad: https://sarmayalabs.gumroad.com/l/mmdaau)
-3. **Short-Form Creator Monetization Masterclass** — Rs 1,700 (Gumroad: https://sarmayalabs.gumroad.com/l/hgqczr)
-4. **Done-For-You 30 Custom AI Reels & Shorts Package** — Rs 4,249 (Gumroad: https://sarmayalabs.gumroad.com/l/wqjqk)
-5. **Done-For-You YouTube Channel Branding & SEO Setup** — Rs 2,125 (Gumroad: https://sarmayalabs.gumroad.com/l/jwmxl)
-6. **AI Song Creation Course + Lyric & Mastering Toolkit** — Rs 849 (Gumroad: https://sarmayalabs.gumroad.com/l/mqkvsc)
-7. **Done-For-You Modern Business Website or Digital Storefront** — Rs 4,999 starter / Custom INR Quote (Gumroad: https://sarmayalabs.gumroad.com/l/ijjqgm)
-8. **4,000+ Motivation & Discipline Reels Bundle** — Rs 339 (Gumroad: https://sarmayalabs.gumroad.com/l/ureuky)
-9. **300+ AI Viral Baby Podcast Reels Bundle** — Rs 339 (Gumroad: https://sarmayalabs.gumroad.com/l/ovdgjv)
-10. **100+ Heartwarming Mother-Love Quotes & Tribute Reels** — Rs 254 (Gumroad: https://sarmayalabs.gumroad.com/l/nzepa)
+## All 28 Catalog Listings (Direct URLs)
+### Reels Bundles (19)
+1. **3,000+ Viral AI Talking Object Reels Pack — Ready-to-Post Shorts & Reels** — Rs 425 (~$5.06 USD) | https://creatorbazaar.pages.dev/?product=r1 | Gumroad: https://sarmayalabs.gumroad.com/l/mmdaau
+2. **500+ AI Health & Wellness Reels Pack — Faceless Reels, Shorts & TikTok** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r2
+3. **2,000+ HD Gym & Fitness Reels Mega Pack — Workout & Motivation Clips** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r3
+4. **50,000+ All-in-One Social Media Reels Vault — Multi-Niche Creator Mega Bundle** — Rs 849 (~$10.11 USD) | https://creatorbazaar.pages.dev/?product=r4 | Gumroad: https://sarmayalabs.gumroad.com/l/cbwhid
+5. **100+ Cinematic Superbike & Motorsport Reels Pack — High-Octane HD Clips** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r5
+6. **500+ AI Talking Vegetable Cartoon Reels — Kids & Family Viral Video Pack** — Rs 424 (~$5.05 USD) | https://creatorbazaar.pages.dev/?product=r6
+7. **500+ Viral Funny Cat Reels Pack — High-Engagement Pet Shorts & Clips** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r7
+8. **500+ Futuristic AI & Tech Reels Pack — Gadgets, Innovation & Sci-Fi Shorts** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r8
+9. **500+ Online Income & Side-Hustle Tips Reels Pack (+ Creator Bonuses)** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r9
+10. **500+ 2D Animated Storytelling Reels Pack — Ready-to-Upload Shorts** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r10
+11. **1,000+ Aesthetic 4K/HD Nature Reels Pack — Relaxing Landscapes & Waterfalls** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r11
+12. **4,000+ Luxury Mindset & Motivation Reels Mega Pack — Viral Quote Shorts** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r12 | Gumroad: https://sarmayalabs.gumroad.com/l/ureuky
+13. **1,000+ Peaceful Islamic & Quranic Reminder Reels Pack — HD Spiritual Shorts** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r13
+14. **500+ Hilarious Kids & Family Comedy Reels Pack — Clean Viral Shorts** — Rs 424 (~$5.05 USD) | https://creatorbazaar.pages.dev/?product=r14
+15. **300+ Viral AI Baby Podcast Reels Pack — Trending Talking Baby Shorts** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r15 | Gumroad: https://sarmayalabs.gumroad.com/l/ovdgjv
+16. **100+ Viral AI Skeleton Meme & Dark Humor Reels Pack — Trending Shorts** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r16
+17. **500+ Viral AI Monkey Vlog Reels Pack — Jungle Comedy & Adventure Shorts** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r17
+18. **100+ Spine-Chilling Horror & Scary Story Reels Pack — Dark Mystery Shorts** — Rs 339 (~$4.04 USD) | https://creatorbazaar.pages.dev/?product=r18
+19. **100+ Heartwarming Mom Love & Family Tribute Reels Pack — Emotional Shorts** — Rs 254 (~$3.02 USD) | https://creatorbazaar.pages.dev/?product=r19 | Gumroad: https://sarmayalabs.gumroad.com/l/nzepa
 
-## Additional Reels Bundles (Rs 339 – Rs 424 on Website)
-- 500+ AI Health Reels Bundle (Rs 339)
-- 2,000+ Gym Fitness Reels Bundle (Rs 339)
-- 100+ Superbikes Reels Bundle (Rs 339)
-- 500 AI Vegetable Cartoon Videos Bundle (Rs 424)
-- 500+ Funny Cat Reels Bundle (Rs 339)
-- 500+ AI Tech Reels Bundle (Rs 339)
-- 500+ Earning Tips Reels & Bonuses Bundle (Rs 339)
-- 500+ 2D Animation Reels Bundle (Rs 339)
-- 1,000+ Nature Reels Bundle (Rs 339)
-- 1,000+ Islamic & Quranic Reels Bundle (Rs 339)
-- 500+ Kids Funny Video Reels Bundle (Rs 424)
-- 100+ AI Skeleton Reels Bundle (Rs 339)
-- 500+ AI Monkey Vlogging Reels Bundle (Rs 339)
-- 100 Horror Videos Bundle (Rs 339)
+### Creator Courses (2)
+20. **TikTok Monetization Blueprint — Step-by-Step Creator Growth & Earnings Course** — Rs 1,700 (~$20.24 USD) | https://creatorbazaar.pages.dev/?product=c1 | Gumroad: https://sarmayalabs.gumroad.com/l/hgqczr
+21. **AI Music & Song Creation Masterclass (+ AI Audio Software Toolkit)** — Rs 849 (~$10.11 USD) | https://creatorbazaar.pages.dev/?product=c2 | Gumroad: https://sarmayalabs.gumroad.com/l/mqkvsc
+
+### Creative & Web Services (3)
+22. **Done-For-You High-Converting Website Design — Mobile & SEO Ready** — Custom INR Quote / Rs 4,999 Starter | https://creatorbazaar.pages.dev/?product=s1 | Gumroad: https://sarmayalabs.gumroad.com/l/ijjqgm
+23. **Complete YouTube Channel Setup & Branding Service — Ready to Grow** — Rs 2,125 (~$25.30 USD) | https://creatorbazaar.pages.dev/?product=s2 | Gumroad: https://sarmayalabs.gumroad.com/l/jwmxl
+24. **Done-For-You 30 AI Reels & Shorts Production Package — Custom Branded Videos** — Rs 4,249 (~$50.58 USD) | https://creatorbazaar.pages.dev/?product=s3 | Gumroad: https://sarmayalabs.gumroad.com/l/wqjqk
+
+### Windows Software — Video Clipper (4)
+25. **Video Clipper V1.26 Studio for Windows — Quarterly License (3 Months)** — Rs 965 (~$11.49 USD) | https://creatorbazaar.pages.dev/?product=vc1q | Gumroad: https://sarmayalabs.gumroad.com/l/v1-26-3month
+26. **Video Clipper V1.26 Studio for Windows — Annual License (Best Value)** — Rs 2,762 (~$32.88 USD) | https://creatorbazaar.pages.dev/?product=vc1y | Gumroad: https://sarmayalabs.gumroad.com/l/v1-26-yearly
+27. **Video Clipper V2.26 Live + Studio Pro (Windows) — Quarterly License** — Rs 1,932 (~$23.00 USD) | https://creatorbazaar.pages.dev/?product=vc2q | Gumroad: https://sarmayalabs.gumroad.com/l/v2-26-3month
+28. **Video Clipper V2.26 Live + Studio Pro (Windows) — Annual Flagship License** — Rs 4,605 (~$54.82 USD) | https://creatorbazaar.pages.dev/?product=vc2y | Gumroad: https://sarmayalabs.gumroad.com/l/v2-26-yearly
 
 ## Free Browser Creator Tools (Rs 0)
 - Caption & Hashtag Generator
